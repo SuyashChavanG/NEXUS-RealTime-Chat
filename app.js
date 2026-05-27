@@ -24,7 +24,7 @@ function setRoom(name) {
 function joinChat() {
   const username = document.getElementById("username-input").value.trim();
   const room = document.getElementById("room-input").value.trim() || "General";
- serverUrl = document.getElementById("server-input").value.trim() || "wss://nexus-realtime-chat.onrender.com/ws";
+serverUrl = "wss://nexus-realtime-chat.onrender.com/ws";
   const errorEl = document.getElementById("login-error");
 
   if (!username) {
