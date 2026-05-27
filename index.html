@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexus Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-screen" class="screen active">
+    <div class="login-bg">
+      <div class="grid-lines"></div>
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+    </div>
+    <div class="login-card">
+      <div class="logo">
+        <span class="logo-icon">&#9670;</span>
+        <span class="logo-text">NEXUS</span>
+      </div>
+      <p class="login-tagline">Real-time chat. No noise.</p>
+      <div class="form-group">
+        <label for="username-input">Your name</label>
+        <input type="text" id="username-input" placeholder="Enter your username" maxlength="20" autocomplete="off" />
+      </div>
+      <div class="form-group">
+        <label for="room-input">Room</label>
+        <input type="text" id="room-input" placeholder="General" maxlength="30" autocomplete="off" />
+        <div class="room-suggestions">
+          <span class="room-chip" onclick="setRoom('General')">General</span>
+          <span class="room-chip" onclick="setRoom('Dev Talk')">Dev Talk</span>
+          <span class="room-chip" onclick="setRoom('Random')">Random</span>
+          <span class="room-chip" onclick="setRoom('Design')">Design</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="server-input">WebSocket Server</label>
+        <input type="text" id="server-input" value="ws://localhost:8765" autocomplete="off" />
+      </div>
+      <button id="join-btn" onclick="joinChat()">
+        <span>Connect</span>
+        <span class="btn-arrow">&#8594;</span>
+      </button>
+      <p id="login-error" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- CHAT SCREEN -->
+  <div id="chat-screen" class="screen">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo small">
+          <span class="logo-icon">&#9670;</span>
+          <span class="logo-text">NEXUS</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">ROOM</p>
+        <div class="current-room" id="current-room-display">General</div>
+      </div>
+
+      <div class="sidebar-section">
+        <p class="sidebar-label">ONLINE <span id="online-count">0</span></p>
+        <ul id="user-list" class="user-list"></ul>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="my-badge" id="my-badge">
+          <div class="my-avatar" id="my-avatar">?</div>
+          <span id="my-username-display">—</span>
+        </div>
+        <button class="leave-btn" onclick="leaveChat()" title="Leave chat">&#10005;</button>
+      </div>
+    </aside>
+
+    <!-- Main area -->
+    <main class="chat-main">
+      <header class="chat-header">
+        <button class="sidebar-toggle" id="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+        <div class="header-info">
+          <h1 id="chat-room-title">General</h1>
+          <span id="header-status" class="status-dot connected"></span>
+        </div>
+        <div class="conn-indicator" id="conn-indicator">
+          <span class="dot"></span>
+          <span id="conn-text">Connected</span>
+        </div>
+      </header>
+
+      <div class="messages-area" id="messages-area">
+        <div class="welcome-banner">
+          <div class="welcome-icon">&#9670;</div>
+          <p>Welcome to <strong id="welcome-room-name">the room</strong></p>
+          <p class="welcome-sub">Messages are not stored permanently.</p>
+        </div>
+      </div>
+
+      <div id="typing-bar" class="typing-bar"></div>
+
+      <footer class="chat-footer">
+        <div class="input-row">
+          <div class="input-wrap">
+            <textarea
+              id="msg-input"
+              placeholder="Type a message..."
+              rows="1"
+              maxlength="500"
+              onkeydown="handleKey(event)"
+              oninput="handleInput(this)"
+            ></textarea>
+          </div>
+          <button class="send-btn" id="send-btn" onclick="sendMessage()">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="footer-hint"><kbd>Enter</kbd> to send &nbsp;·&nbsp; <kbd>Shift+Enter</kbd> for new line</p>
+      </footer>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
