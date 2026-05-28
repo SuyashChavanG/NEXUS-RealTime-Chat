@@ -12,7 +12,7 @@ let typingUsers = {};
 let lastAuthor = null;
 let reconnectAttempts = 0;
 let maxReconnect = 5;
-let serverUrl = "wss://nexus-realtime-chat.onrender.com/ws";
+let serverUrl = "ws://localhost:8765";
 
 /* ===========================
    LOGIN
@@ -24,7 +24,7 @@ function setRoom(name) {
 function joinChat() {
   const username = document.getElementById("username-input").value.trim();
   const room = document.getElementById("room-input").value.trim() || "General";
-serverUrl = "wss://nexus-realtime-chat.onrender.com/ws";
+  serverUrl = document.getElementById("server-input").value.trim() || "ws://localhost:8765";
   const errorEl = document.getElementById("login-error");
 
   if (!username) {
